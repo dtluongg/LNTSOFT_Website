@@ -11,10 +11,12 @@ import ExploreKeyCapabilities from './ExploreKeyCapabilities'
 import ApparelIndustryImage from '../../assets/components/industryPage/Apparel_ERP_Industries.png'
 import fxproAiBanner from '../../assets/components/industryPage/AI_SUITE/banner.jpg'
 import smartPlannerBanner from '../../assets/components/industryPage/Smart_Planner/banner.png'
+import smartQMSBanner from '../../assets/components/industryPage/Smart_QMS/banner.png'
 import smartFactoryBanner from '../../assets/components/industryPage/Smart_Factory/banner.png'
+import worknoteBanner from '../../assets/components/industryPage/Worknote/banner.png'
 
 export default function ApparelSection() {
-  // 5 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
+  // 6 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
   const highlights = [
     {
       id: 'ai-suite',
@@ -42,11 +44,12 @@ export default function ApparelSection() {
       available: true,
     },
     {
-      id: 'ai-insight',
-      name: 'AI INSIGHT',
-      subtitle: 'Executive Analytics & Intelligence',
-      slug: '#industry/ai-insight',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+      id: 'smart-qms',
+      name: 'SMART QMS',
+      subtitle: 'Quality Assurance & Defect Analytics',
+      slug: '#industry/smart-qms',
+      // image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+      image: smartQMSBanner,
       available: true,
     },
     {
@@ -54,7 +57,16 @@ export default function ApparelSection() {
       name: 'WORKNOTE',
       subtitle: 'Digital Floor Collaboration & Task Tracking',
       slug: '#industry/worknote',
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+      // image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+      image: worknoteBanner,
+      available: true,
+    },
+    {
+      id: 'ai-insight',
+      name: 'AI INSIGHT',
+      subtitle: 'Executive Analytics & Intelligence',
+      slug: '#industry/ai-insight',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
       available: true,
     },
   ]
@@ -222,12 +234,12 @@ export default function ApparelSection() {
             - Thiết kế tinh gọn: Bớt chữ, không thanh trạng thái rườm rà, tập trung vào hình ảnh đẹp
             - Click vào thẻ sẽ chuyển trang và mở ra phần Hero toàn cảnh tương ứng
         ========================================================================= */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 relative z-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-2 sm:mt-4 relative z-10">
           
           {/* Header cụm 5 Solution Portals - Tối giản, gọn gàng */}
-          <div className="flex items-center justify-between gap-3 mb-5 px-1">
+          <div className="flex items-center justify-between gap-3 mb-3.5 px-1">
             <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
-              Explore Dedicated Solution Suites
+              Specialized Applications
             </h4>
             <span className="text-xs text-white/80 hidden sm:inline font-medium">
               Click to view full suite hero
@@ -235,7 +247,7 @@ export default function ApparelSection() {
           </div>
 
           {/* Grid 5 Thẻ Mini-Hero Banner (Chữ gọn gàng, hình ảnh nổi bật) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-3.5">
             {highlights.map((item, idx) => (
               <a
                 key={idx}
@@ -248,7 +260,7 @@ export default function ApparelSection() {
                     window.dispatchEvent(new Event('hashchange'))
                   }
                 }}
-                className={`relative overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-900 border transition-all duration-500 flex flex-col justify-between p-4 sm:p-5 select-none h-[280px] sm:h-[300px] lg:h-[320px] group ${
+                className={`relative overflow-hidden rounded-2xl bg-slate-900 border transition-all duration-500 flex flex-col justify-between p-3.5 sm:p-4 select-none h-[170px] sm:h-[185px] lg:h-[195px] group ${
                   item.available
                     ? 'border-white/20 hover:border-white shadow-lg hover:shadow-2xl hover:-translate-y-1.5 cursor-pointer'
                     : 'border-white/10 opacity-75 cursor-default'
@@ -281,9 +293,9 @@ export default function ApparelSection() {
                   <h4 className="text-base sm:text-lg font-bold font-heading text-white tracking-wide uppercase group-hover:text-sky-200 transition-colors">
                     {item.name}
                   </h4>
-                  <p className="text-xs text-white/80 font-normal mt-0.5 truncate">
+                  {/* <p className="text-xs text-white/80 font-normal mt-0.5 truncate">
                     {item.subtitle}
-                  </p>
+                  </p> */}
                 </div>
               </a>
             ))}

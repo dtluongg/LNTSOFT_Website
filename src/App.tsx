@@ -9,9 +9,10 @@ import { AISuitePage } from './components/viewIndustryPage/AISuitePage'
 import { AIInsightPage } from './components/viewIndustryPage/AIInsightPage'
 import { SmartPlannerPage } from './components/viewIndustryPage/SmartPlannerPage'
 import { SmartFactoryPage } from './components/viewIndustryPage/SmartFactoryPage'
+import { SmartQMSPage } from './components/viewIndustryPage/SmartQMSPage'
 import { WorkNotePage } from './components/viewIndustryPage/WorkNotePage'
 
-export type PageRoute = 'home' | 'product' | 'industry' | 'ai-suite' | 'ai-insight' | 'smart-planner' | 'smart-factory' | 'worknote'
+export type PageRoute = 'home' | 'product' | 'industry' | 'ai-suite' | 'ai-insight' | 'smart-planner' | 'smart-factory' | 'smart-qms' | 'worknote'
 
 // 1. Nhận diện Route linh hoạt từ URL Hash lẫn URL Pathname
 const getRoute = (): { page: PageRoute; targetId?: string } => {
@@ -21,6 +22,9 @@ const getRoute = (): { page: PageRoute; targetId?: string } => {
 
   if (full.includes('worknote')) {
     return { page: 'worknote', targetId: 'worknote' }
+  }
+  if (full.includes('smart-qms')) {
+    return { page: 'smart-qms', targetId: 'smart-qms' }
   }
   if (full.includes('smart-factory')) {
     return { page: 'smart-factory', targetId: 'smart-factory' }
@@ -67,6 +71,9 @@ export default function App() {
     if (page === 'worknote') {
       window.location.hash = 'industry/worknote'
       window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (page === 'smart-qms') {
+      window.location.hash = 'industry/smart-qms'
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     } else if (page === 'smart-factory') {
       window.location.hash = 'industry/smart-factory'
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -96,6 +103,9 @@ export default function App() {
       <main>
         {route.page === 'worknote' && (
           <WorkNotePage onBack={() => handleNavigate('industry', 'apparel')} onNavigate={handleNavigate} />
+        )}
+        {route.page === 'smart-qms' && (
+          <SmartQMSPage onBack={() => handleNavigate('industry', 'apparel')} onNavigate={handleNavigate} />
         )}
         {route.page === 'smart-factory' && (
           <SmartFactoryPage onBack={() => handleNavigate('industry', 'apparel')} onNavigate={handleNavigate} />

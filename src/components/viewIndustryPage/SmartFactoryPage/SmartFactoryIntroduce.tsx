@@ -46,8 +46,6 @@ export default function SmartFactoryIntroduce({
 
   return (
     <IndustryHeroTemplate
-      brandCategory="Apparel Smart Factory"
-      titleLine1="FXPRO"
       titleLine2="Smart Factory"
       titleLine2Color="#087bc1"
       tagline="Intelligent Manufacturing for Smart Sewing Operations"
@@ -59,6 +57,7 @@ export default function SmartFactoryIntroduce({
       secondaryCtaLink="#contact"
       bgImage={bgImage}
       bgImageAlt="FXPRO Smart Sewing Factory Intelligent Manufacturing"
+      bgStyle="translateX(700px)"
     />
   )
 }

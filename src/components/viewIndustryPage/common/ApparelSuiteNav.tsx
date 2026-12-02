@@ -1,7 +1,7 @@
 import React from 'react'
-import { ArrowLeft, ChevronRight, Home, Sparkles, CalendarRange, Factory, BarChart3, FileText } from 'lucide-react'
+import { ArrowLeft, ChevronRight, Home, Sparkles, CalendarRange, Factory, ShieldCheck, BarChart3, FileText } from 'lucide-react'
 
-export type ApparelSuiteId = 'ai-suite' | 'smart-planner' | 'smart-factory' | 'ai-insight' | 'worknote'
+export type ApparelSuiteId = 'ai-suite' | 'smart-planner' | 'smart-factory' | 'smart-qms' | 'ai-insight' | 'worknote'
 
 export interface ApparelSuiteNavProps {
   currentSuite: ApparelSuiteId
@@ -31,6 +31,13 @@ export default function ApparelSuiteNav({ currentSuite, onBack, onNavigate }: Ap
       name: 'SMART FACTORY',
       slug: '#industry/smart-factory',
       icon: Factory,
+      available: true,
+    },
+    {
+      id: 'smart-qms' as ApparelSuiteId,
+      name: 'SMART QMS',
+      slug: '#industry/smart-qms',
+      icon: ShieldCheck,
       available: true,
     },
     {
@@ -123,7 +130,7 @@ export default function ApparelSuiteNav({ currentSuite, onBack, onNavigate }: Ap
         ===================================================================== */}
         <div className="pt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
           <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold hidden md:inline shrink-0 mr-1">
-            Suite Modules:
+            Specialized Applications:
           </span>
 
           {suiteItems.map((suite) => {

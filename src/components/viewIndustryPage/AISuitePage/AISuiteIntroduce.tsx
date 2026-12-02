@@ -39,8 +39,6 @@ export default function AISuiteIntroduce() {
 
   return (
     <IndustryHeroTemplate
-      brandCategory="Apparel AI Suite"
-      titleLine1="FXPRO"
       titleLine2="AI Suite"
       titleLine2Color="#087bc1"
       tagline="Work Smarter. Deliver Faster. Drive Higher Profitability."

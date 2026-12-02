@@ -6,13 +6,14 @@ import {
   Users2,
 } from 'lucide-react'
 import IndustryHeroTemplate from '../common/IndustryHeroTemplate'
+import banner from '../../../assets/components/industryPage/Worknote/banner.png'
 
 export interface WorkNoteIntroduceProps {
   bgImage?: string
 }
 
 export default function WorkNoteIntroduce({
-  bgImage = 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80',
+  bgImage = banner
 }: WorkNoteIntroduceProps) {
   // 4 Tính năng cốt lõi được cô đọng trực tiếp từ Key Features của FXPRO WorkNote
   const workNoteFeatures = [
@@ -44,8 +45,6 @@ export default function WorkNoteIntroduce({
 
   return (
     <IndustryHeroTemplate
-      brandCategory="Apparel WorkNote"
-      titleLine1="FXPRO"
       titleLine2="WorkNote"
       titleLine2Color="#087bc1"
       tagline="Digital Note & Task Management for Sales Order Execution"
@@ -57,6 +56,7 @@ export default function WorkNoteIntroduce({
       secondaryCtaLink="#contact"
       bgImage={bgImage}
       bgImageAlt="FXPRO WorkNote Digital Note and Task Management Solution"
+      bgStyle="translateX(100px)"
     />
   )
 }

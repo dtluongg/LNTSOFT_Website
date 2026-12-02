@@ -6,6 +6,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import IndustryHeroTemplate from '../common/IndustryHeroTemplate'
+import AiInsightBanner from '../../../assets/components/industryPage/AI_INSIGHT/banner1.png';
 
 export default function AIInsightIntroduce() {
   // 4 Tính năng cốt lõi được rút gọn trực tiếp từ nội dung người dùng cung cấp
@@ -38,8 +39,6 @@ export default function AIInsightIntroduce() {
 
   return (
     <IndustryHeroTemplate
-      brandCategory="Apparel AI Insight"
-      titleLine1="FXPRO"
       titleLine2="AI Insight"
       titleLine2Color="#087bc1"
       tagline="Turn Business Data into Intelligent Business Decisions"
@@ -49,8 +48,9 @@ export default function AIInsightIntroduce() {
       primaryCtaLink="#capabilities"
       secondaryCtaText="Request a Demo"
       secondaryCtaLink="#contact"
-      bgImage="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80"
+      bgImage={AiInsightBanner}
       bgImageAlt="FXPRO AI Insight Executive Analytics Dashboard"
+      bgStyle="translateX(500px)"
     />
   )
 }

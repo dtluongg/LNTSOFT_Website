@@ -11,8 +11,6 @@ export interface HeroFeatureItem {
 export interface IndustryHeroTemplateProps {
   /** Định danh phân hệ (ví dụ: "Apparel AI Insight", "Apparel AI Suite") */
   brandCategory?: string
-  /** Dòng tiêu đề 1 (ví dụ: "FXPRO") */
-  titleLine1: string
   /** Dòng tiêu đề 2 (ví dụ: "AI Insight") */
   titleLine2: string
   /** Màu nhấn cho dòng tiêu đề 2 (mặc định: xanh thương hiệu #087bc1) */
@@ -32,11 +30,11 @@ export interface IndustryHeroTemplateProps {
   /** Ảnh nền bối cảnh hiển thị bên phải */
   bgImage: string
   bgImageAlt?: string
+  bgStyle?: string
 }
 
 export default function IndustryHeroTemplate({
-  brandCategory = 'Apparel AI Suite',
-  titleLine1 = 'FXPRO',
+  brandCategory = 'Apparel ERP & MES Solution',
   titleLine2 = 'AI Suite',
   titleLine2Color = '#087bc1',
   tagline,
@@ -48,6 +46,7 @@ export default function IndustryHeroTemplate({
   secondaryCtaLink = '#contact',
   bgImage,
   bgImageAlt = 'FXPRO Solution Banner',
+  bgStyle,
 }: IndustryHeroTemplateProps) {
   return (
     <section className="relative w-full overflow-hidden bg-white min-h-[680px] sm:min-h-[720px] lg:min-h-[780px] xl:min-h-[820px] flex flex-col justify-start border-b border-slate-200/80">
@@ -61,7 +60,11 @@ export default function IndustryHeroTemplate({
         <img
           src={bgImage}
           alt={bgImageAlt}
+          // className="w-full h-full object-cover object-right lg:object-center"
           className="w-full h-full object-cover object-right lg:object-center"
+          style={{
+            transform: `${bgStyle}`,
+          }}
         />
         {/* Lớp gradient chuyển mờ từ trái sang phải */}
         <div
@@ -229,8 +232,8 @@ export default function IndustryHeroTemplate({
           {/* 2. Tiêu đề lớn 2 dòng H1 (Cố định chuẩn xác chiều cao 80px / 96px / 112px) */}
           <div className="min-h-[80px] sm:min-h-[96px] lg:min-h-[112px] flex flex-col justify-center">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lnt-navy font-heading tracking-tight leading-[1.15]">
-              <span className="block">{titleLine1}</span>
-              <span className="block" style={{ color: titleLine2Color }}>{titleLine2}</span>
+              {/* <span className="">{titleLine1}</span> */}
+              <span className="" style={{ color: titleLine2Color }}>{titleLine2}</span>
             </h1>
           </div>
 

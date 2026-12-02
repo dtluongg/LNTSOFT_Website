@@ -320,9 +320,9 @@ export default function ApparelArchitectureSuite() {
   return (
     <div
       ref={containerRef}
-      className="w-full pt-1 pb-4 overflow-visible flex justify-center relative z-20 transition-all duration-200"
+      className="w-full pt-1 pb-0 overflow-visible flex justify-center relative z-20 transition-all duration-200"
       style={{
-        height: `${525 * scale}px`,
+        height: `${375 * scale}px`,
       }}
     >
       <div

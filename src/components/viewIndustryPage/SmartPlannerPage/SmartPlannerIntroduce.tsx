@@ -38,8 +38,6 @@ export default function SmartPlannerIntroduce() {
 
   return (
     <IndustryHeroTemplate
-      brandCategory="Apparel Smart Planner"
-      titleLine1="FXPRO"
       titleLine2="Smart Planner"
       titleLine2Color="#087bc1"
       tagline="Intelligent Production Scheduling & Dynamic Capacity Optimization"

@@ -1,0 +1,6 @@
+export { default as SmartQMSPage } from './SmartQMSPage'
+export { default as SmartQMSIntroduce } from './SmartQMSIntroduce'
+export { default as SmartQMSCapabilities } from './SmartQMSCapabilities'
+export { default as SmartQMSWorkflow } from './SmartQMSWorkflow'
+export { default as SmartQMSBenefits } from './SmartQMSBenefits'
+export { default as SmartQMSFinal } from './SmartQMSFinal'

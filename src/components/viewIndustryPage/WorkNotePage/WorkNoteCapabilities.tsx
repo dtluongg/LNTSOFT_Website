@@ -1,4 +1,7 @@
 import React from 'react'
+import image1 from '../../../assets/components/industryPage/Worknote/image1.png'
+import image2 from '../../../assets/components/industryPage/Worknote/image2.png'
+import image3 from '../../../assets/components/industryPage/Worknote/image3.png'
 
 export default function WorkNoteCapabilities() {
   return (
@@ -76,7 +79,7 @@ export default function WorkNoteCapabilities() {
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-100">
                 <img
-                  src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=1200&q=80"
+                  src={image1}
                   alt="WorkNote Task Management"
                   className="w-full h-[320px] sm:h-[380px] object-cover"
                 />
@@ -98,7 +101,7 @@ export default function WorkNoteCapabilities() {
             <div className="lg:col-span-6 order-2 lg:order-1">
               <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-100">
                 <img
-                  src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80"
+                  src={image2}
                   alt="WorkNote Reminders and Follow-Ups"
                   className="w-full h-[320px] sm:h-[380px] object-cover"
                 />
@@ -170,7 +173,7 @@ export default function WorkNoteCapabilities() {
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-slate-100">
                 <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                  src={image3}
                   alt="WorkNote Status Updates and Reports"
                   className="w-full h-[320px] sm:h-[380px] object-cover"
                 />
