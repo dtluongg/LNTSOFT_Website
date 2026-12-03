@@ -1,21 +1,24 @@
-import Hero from '../components/viewHomePage/Hero'
-import About from '../components/viewHomePage/About'
-import Solutions from '../components/viewHomePage/solutions/Solutions'
-import IndustryFocus from '../components/viewHomePage/Industry/IndustryFocus'
-import Methodology from '../components/viewHomePage/Methodology'
-import EndToEndProcess from '../components/viewHomePage/EndToEndProcess'
-import Contact from '../components/viewHomePage/Contact'
+import About from '@/components/viewOfHomePage/About'
+import Contact from '@/components/viewOfHomePage/Contact'
+import EndToEndProcess from '@/components/viewOfHomePage/EndToEndProcess'
+import Hero from '@/components/viewOfHomePage/Hero'
+import IndustryFocus from '@/components/viewOfHomePage/Industry/IndustryFocus'
+import Methodology from '@/components/viewOfHomePage/Methodology'
+import Solutions from '@/components/viewOfHomePage/solutions/Solutions'
+import React from 'react'
 
-export default function HomePage() {
+function HomePage() {
   return (
-    <>
-      <Hero />
-      <About />
-      <Solutions />
-      <IndustryFocus />
-      <Methodology />
-      <EndToEndProcess />
-      <Contact />
-    </>
+    <div>
+       <Hero/>
+       <About/>
+       <Solutions />
+       <IndustryFocus />
+       <Methodology />
+       <EndToEndProcess />
+       <Contact />
+    </div>
   )
 }
+
+export default HomePage

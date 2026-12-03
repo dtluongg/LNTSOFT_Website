@@ -1,0 +1,49 @@
+@theme {
+  /* 1. FONT CHỮ DUY NHẤT */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* 2. MÀU NỀN & CHỮ CƠ BẢN (60% - 30%) */
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+  --color-title: #121212;
+  --color-body: #475569;
+  --color-body-muted: #64748b;
+
+  /* 3. MÀU THƯƠNG HIỆU LNTBOOST (10%) */
+  --color-lnt-navy: #15194f;
+  --color-lnt-navy-mid: #0f2b66;
+  --color-lnt-blue-dark: #163d91;
+  --color-lnt-blue: #087bc1;
+  --color-lnt-blue-hover: #0769a6;
+  --color-lnt-blue-light: #24a6d8;
+  --color-lnt-cyan: #38bde8;
+
+  /* 4. MÀU ĐẶC THÙ CHO SƠ ĐỒ KIẾN TRÚC 4 TẦNG & HIGHLIGHTS */
+  --color-suite-bg: #259fd2;
+  --color-oval-1: #0d6aa8;
+  --color-oval-2: #1c7cb8;
+  --color-oval-3: #185688;
+  --color-oval-4: #232532;
+  --color-accent-gold: #fad400;
+
+  /* 5. HIỆU ỨNG CHUYỂN ĐỘNG */
+  --animate-fadeIn: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scaleUp: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
