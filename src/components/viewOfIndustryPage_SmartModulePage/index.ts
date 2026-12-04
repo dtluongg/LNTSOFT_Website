@@ -1,0 +1,6 @@
+export { default as SmartModulePage } from './SmartModulePage'
+export { default as SmartModuleIntroduce } from './SmartModuleIntroduce'
+export { default as SmartModuleCapabilities } from './SmartModuleCapabilities'
+export { default as SmartModuleWorkflow } from './SmartModuleWorkflow'
+export { default as SmartModuleBenefits } from './SmartModuleBenefits'
+export { default as SmartModuleFinal } from './SmartModuleFinal'

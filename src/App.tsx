@@ -10,6 +10,7 @@ import { SmartFactoryPage } from './components/viewOfIndustryPage_SmartFactoryPa
 import { SmartQMSPage } from './components/viewOfIndustryPage_SmartQMSPage'
 import { WorkNotePage } from './components/viewOfIndustryPage_WorkNotePage'
 import { AIInsightPage } from './components/viewOfIndustryPage_AIINSIGHT'
+import { SmartWarehousePage } from './components/viewOfIndustryPage_SmartWarehousePage'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path='industry/smart-qms' element={<SmartQMSPage />} />
           <Route path='industry/worknote' element={<WorkNotePage />} />
           <Route path='industry/ai-insight' element={<AIInsightPage />} />
+          <Route path='industry/smart-warehouse' element={<SmartWarehousePage />} />
         </Route>
       </Routes>
     </BrowserRouter>

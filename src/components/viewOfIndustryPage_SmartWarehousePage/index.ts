@@ -1,0 +1,6 @@
+export { default as SmartWarehousePage } from './SmartWarehousePage'
+export { default as SmartWarehouseIntroduce } from './SmartWarehouseIntroduce'
+export { default as SmartWarehouseCapabilities } from './SmartWarehouseCapabilities'
+export { default as SmartWarehouseWorkflow } from './SmartWarehouseWorkflow'
+export { default as SmartWarehouseBenefits } from './SmartWarehouseBenefits'
+export { default as SmartWarehouseFinal } from './SmartWarehouseFinal'

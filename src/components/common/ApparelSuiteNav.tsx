@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ChevronRight, Home, Sparkles, CalendarRange, Factory, ShieldCheck, BarChart3, FileText } from 'lucide-react'
+import { ArrowLeft, ChevronRight, Home, Sparkles, CalendarRange, Factory, ShieldCheck, BarChart3, FileText, Warehouse } from 'lucide-react'
 
-export type ApparelSuiteId = 'ai-suite' | 'smart-planner' | 'smart-factory' | 'smart-qms' | 'ai-insight' | 'worknote'
+export type ApparelSuiteId = 'ai-suite' | 'smart-planner' | 'smart-factory' | 'smart-qms' | 'ai-insight' | 'worknote' | 'smart-warehouse'
 
 export interface ApparelSuiteNavProps {
   currentSuite: ApparelSuiteId
@@ -11,7 +11,7 @@ export interface ApparelSuiteNavProps {
 }
 
 export default function ApparelSuiteNav({ currentSuite, onBack, onNavigate }: ApparelSuiteNavProps) {
-  // 6 Phân hệ công nghệ cốt lõi của Apparel ERP & MES Solution
+  // 7 Phân hệ công nghệ cốt lõi của Apparel ERP & MES Solution
   const suiteItems = [
     {
       id: 'ai-suite' as ApparelSuiteId,
@@ -53,6 +53,13 @@ export default function ApparelSuiteNav({ currentSuite, onBack, onNavigate }: Ap
       name: 'WORKNOTE',
       to: '/industry/worknote',
       icon: FileText,
+      available: true,
+    },
+    {
+      id: 'smart-warehouse' as ApparelSuiteId,
+      name: 'SMART WAREHOUSE',
+      to: '/industry/smart-warehouse',
+      icon: Warehouse,
       available: true,
     },
   ]
@@ -131,8 +138,8 @@ export default function ApparelSuiteNav({ currentSuite, onBack, onNavigate }: Ap
                 }}
                 className={
                   isActive
-                    ? 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lnt-blue text-white text-xs font-bold shadow-xs tracking-wider shrink-0 uppercase transition-all cursor-default'
-                    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background hover:bg-lnt-blue/5 text-body hover:text-lnt-blue border border-slate-200/90 hover:border-lnt-blue/40 text-xs font-semibold tracking-wider shrink-0 uppercase transition-all cursor-pointer'
+                    ? 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lnt-blue text-white text-xs font-bold shadow-xs tracking-wider shrink-0 uppercase whitespace-nowrap transition-all cursor-default'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background hover:bg-lnt-blue/5 text-body hover:text-lnt-blue border border-slate-200/90 hover:border-lnt-blue/40 text-xs font-semibold tracking-wider shrink-0 uppercase whitespace-nowrap transition-all cursor-pointer'
                 }
               >
                 {isActive ? (

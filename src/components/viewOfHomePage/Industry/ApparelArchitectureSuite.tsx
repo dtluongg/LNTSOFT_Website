@@ -1,12 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, useInView, useAnimation, AnimatePresence } from 'framer-motion'
-import {
-  CheckCircle2,
-  ArrowUpRight,
-  Sparkles,
-  ExternalLink,
-} from 'lucide-react'
 import { apparelModulesData, type ApparelModuleDetail } from './apparelModulesData'
+import ModuleShowcaseModal from '@/components/common/ModuleShowcaseModal'
 
 export type ApparelModule = ApparelModuleDetail
 export const apparelModules = apparelModulesData
@@ -122,110 +117,10 @@ function PulseRing({ cx, cy, rx, ry }: { cx: number; cy: number; rx: number; ry:
   )
 }
 
-// ─── ERP Screenshot / Fallback Mockup UI (Bản lớn, hiển thị chi tiết cao) ────
-function ModulePreviewMockup({ module }: { module: ApparelModuleDetail }) {
-  if (module.image) {
-    return (
-      <div className="relative w-full h-full min-h-[320px] rounded-2xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-900 group">
-        <img
-          src={module.image}
-          alt={module.title || module.fullName}
-          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-lnt-navy/85 backdrop-blur text-xs text-white font-semibold flex items-center gap-2 shadow">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Hệ thống thực tế • Live System View</span>
-        </div>
-      </div>
-    )
-  }
-
-  // Giao diện mô phỏng ERP/MES kích thước lớn, chuẩn như trong hình mẫu
-  return (
-    <div className="relative w-full h-full min-h-[330px] rounded-2xl overflow-hidden border border-slate-200 bg-background shadow-md flex flex-col text-xs select-none">
-      {/* Top window bar */}
-      <div className="bg-lnt-navy text-white px-3.5 py-2 flex items-center justify-between border-b border-slate-300 shrink-0">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          </div>
-          <span className="font-bold text-xs text-white tracking-wide ml-1.5 truncate max-w-[300px]">
-            LNT FX-PRO Enterprise Suite • {module.fullName}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] text-emerald-300 font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            Live Sync
-          </span>
-          <span className="text-[10px] bg-lnt-blue text-white px-2 py-0.5 rounded font-bold tracking-wider shrink-0 shadow-xs">
-            v4.8 ERP
-          </span>
-        </div>
-      </div>
-
-      {/* Meta header ribbon */}
-      <div className="bg-surface px-3.5 py-2 border-b border-slate-200 grid grid-cols-4 gap-2 text-[11px] text-body shrink-0">
-        <div><span className="text-body-muted">Order Ref:</span> <b className="text-title tabular-nums">BL00012054</b></div>
-        <div><span className="text-body-muted">Buyer:</span> <b className="text-title">H&M Global Fashion</b></div>
-        <div><span className="text-body-muted">Style:</span> <b className="text-title truncate">Contours Slim</b></div>
-        <div><span className="text-body-muted">Lead Time:</span> <b className="text-emerald-700 font-bold">On Schedule</b></div>
-      </div>
-
-      {/* Interactive table grid */}
-      <div className="flex-1 overflow-hidden p-3 bg-background space-y-2 flex flex-col justify-between">
-        <div>
-          <div className="grid grid-cols-12 bg-slate-100 rounded-md px-2.5 py-1.5 text-[10px] font-bold text-lnt-navy uppercase tracking-wider">
-            <span className="col-span-3">MO #</span>
-            <span className="col-span-3">Color / Style</span>
-            <span className="col-span-2 text-right">Order Qty</span>
-            <span className="col-span-2 text-right">Target PCD</span>
-            <span className="col-span-2 text-center">Status</span>
-          </div>
-
-          {[
-            { mo: 'MO00002856', style: 'C24/Black Slim Fit', qty: '2,500', pcd: '15/06', status: 'Released', color: 'bg-emerald-100 text-emerald-800 border border-emerald-300' },
-            { mo: 'MO00003662', style: 'D18/Navy Polo Shirt', qty: '3,000', pcd: '21/06', status: 'In Process', color: 'bg-sky-100 text-sky-800 border border-sky-300' },
-            { mo: 'MO00005028', style: 'Solid White Oxford', qty: '1,500', pcd: '28/06', status: 'Scheduled', color: 'bg-amber-100 text-amber-800 border border-amber-300' },
-            { mo: 'MO00006190', style: 'Khaki Chino Pants', qty: '4,200', pcd: '05/07', status: 'Pre-Prod', color: 'bg-purple-100 text-purple-800 border border-purple-300' },
-          ].map((row, i) => (
-            <div key={i} className="grid grid-cols-12 px-2.5 py-1.5 text-[11px] text-body border-b border-slate-100 items-center hover:bg-surface transition-colors">
-              <span className="col-span-3 font-bold text-lnt-blue tabular-nums">{row.mo}</span>
-              <span className="col-span-3 truncate font-medium text-title">{row.style}</span>
-              <span className="col-span-2 text-right font-bold text-title tabular-nums">{row.qty}</span>
-              <span className="col-span-2 text-right text-body-muted tabular-nums">{row.pcd}</span>
-              <span className="col-span-2 text-center">
-                <span className={`inline-block px-2 py-0.5 text-[10px] rounded-md font-bold ${row.color}`}>
-                  {row.status}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Schedule & Gantt timeline bar (giống ảnh mẫu người dùng đã cung cấp) */}
-        <div className="pt-2 border-t border-slate-100 px-1">
-          <div className="flex items-center justify-between text-[10px] text-body-muted font-medium mb-1">
-            <span>Production Scheduling & Capacity Allocation</span>
-            <span className="text-emerald-700 font-bold">Line Balance: 98.4%</span>
-          </div>
-          <div className="h-5 bg-slate-100 rounded-md flex overflow-hidden gap-1 p-0.5 border border-slate-200">
-            <div className="bg-lnt-blue h-full rounded-xs w-1/5 flex items-center justify-center text-[9px] text-white font-bold tracking-wider">CUTTING</div>
-            <div className="bg-amber-500 h-full rounded-xs w-2/5 flex items-center justify-center text-[9px] text-white font-bold tracking-wider">SEWING</div>
-            <div className="bg-emerald-600 h-full rounded-xs w-1/5 flex items-center justify-center text-[9px] text-white font-bold tracking-wider">QC INSPECT</div>
-            <div className="bg-purple-600 h-full rounded-xs w-1/5 flex items-center justify-center text-[9px] text-white font-bold tracking-wider">PACKING</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // ─── Main component ───────────────────────────────────────────────────────────
 export default function ApparelArchitectureSuite() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoveredOval, setHoveredOval] = useState<string | null>(null)
   const [scale, setScale] = useState<number>(1)
 
@@ -243,48 +138,13 @@ export default function ApparelArchitectureSuite() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
-  const leaveTimerRef = useRef<NodeJS.Timeout | null>(null)
+
   const containerRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(containerRef, { once: true, margin: '-80px' })
   const svgControls = useAnimation()
   const total = apparelModules.length
 
-  // Look up currently active module
-  const activeModule = apparelModules.find(m => m.id === hoveredId)
-
-  // Hover timer helpers to keep the HUD card open when moving mouse into it
-  const handleMouseEnterModule = (id: string) => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current)
-      leaveTimerRef.current = null
-    }
-    setHoveredId(id)
-  }
-
-  const handleMouseLeaveModule = () => {
-    leaveTimerRef.current = setTimeout(() => {
-      setHoveredId(null)
-    }, 240)
-  }
-
-  const handleMouseEnterCard = () => {
-    if (leaveTimerRef.current) {
-      clearTimeout(leaveTimerRef.current)
-      leaveTimerRef.current = null
-    }
-  }
-
-  const handleMouseLeaveCard = () => {
-    leaveTimerRef.current = setTimeout(() => {
-      setHoveredId(null)
-    }, 180)
-  }
-
-  useEffect(() => {
-    return () => {
-      if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current)
-    }
-  }, [])
+  const hoveredModule = apparelModules.find((m) => m.id === hoveredId)
 
   // Geometry for 4 Flat Oval Shapes
   const svgW = 1400
@@ -322,7 +182,7 @@ export default function ApparelArchitectureSuite() {
       ref={containerRef}
       className="w-full pt-1 pb-4 overflow-visible flex justify-center relative z-20 transition-all duration-200"
       style={{
-        height: `${525 * scale}px`,
+        height: `${400 * scale}px`,
       }}
     >
       <div
@@ -508,99 +368,35 @@ export default function ApparelArchitectureSuite() {
         </div>
 
         {/* =========================================================
-            CENTER COCKPIT / HUD CONSOLE (BẢN TO HẲN, TRÀN ĐÈ XUỐNG DƯỚI)
-            Không bị gò bó trong khung oval xanh, hiển thị siêu lớn & rõ ràng
+            LIGHT HOVER HINT BAR (GỌN NHẸ BÊN DƯỚI OVAL KHI DI CHUỘT)
         ========================================================= */}
-        <div
-          className="absolute top-[108px] left-1/2 -translate-x-1/2 z-50 pointer-events-none"
-          style={{ width: '1240px' }}
-        >
-          <AnimatePresence>
-            {activeModule && (
+        <div className="pointer-events-none absolute top-[350px] left-1/2 -translate-x-1/2 z-30 flex justify-center">
+          <AnimatePresence mode="wait">
+            {hoveredModule ? (
               <motion.div
-                key={activeModule.id}
-                initial={{ opacity: 0, scale: 0.95, y: 15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                onMouseEnter={handleMouseEnterCard}
-                onMouseLeave={handleMouseLeaveCard}
-                className="pointer-events-auto relative bg-background/98 backdrop-blur-2xl rounded-3xl border-2 border-lnt-cyan/70 shadow-[0_30px_90px_-10px_rgba(4,13,24,0.65),0_15px_35px_-5px_rgba(4,13,24,0.4)] p-6 sm:p-7 overflow-hidden ring-2 ring-lnt-cyan/30"
+                key={hoveredModule.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.16 }}
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-lnt-navy/90 px-4 py-1.5 text-xs text-white shadow-lg backdrop-blur-md"
               >
-                {/* Accent top gradient line */}
-                <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-lnt-blue via-lnt-cyan to-lnt-navy" />
-
-                <div className="grid grid-cols-12 gap-7 items-stretch">
-                  {/* Cột trái: Hình ảnh UI Screenshot ERP / Fallback Mockup (TO HẲN, 340px) */}
-                  <div className="col-span-5 flex flex-col justify-center">
-                    <ModulePreviewMockup module={activeModule} />
-                  </div>
-
-                  {/* Cột phải: Tiêu đề, Mô tả, và Danh sách tính năng (Checklist) */}
-                  <div className="col-span-7 flex flex-col justify-between pl-2">
-                    {/* Module Title & Description */}
-                    <div>
-                      {/* Module Badge */}
-                      <div className="tag-badge mb-2.5 py-1 tracking-wider">
-                        <span className="w-2 h-2 rounded-full bg-lnt-blue animate-pulse" />
-                        <span>Module #{String(activeModule.number).padStart(2, '0')}</span>
-                        <span className="text-slate-300">•</span>
-                        <span>{activeModule.fullName}</span>
-                      </div>
-
-                      {/* Main Title */}
-                      <h3 className="heading-card sm:text-2xl">
-                        {activeModule.title || activeModule.fullName}
-                      </h3>
-                      <div className="h-1.5 w-20 bg-gradient-to-r from-lnt-blue to-lnt-cyan rounded-full mt-2 mb-3.5" />
-
-                      {/* Description Paragraph */}
-                      <p className="text-standard">
-                        {activeModule.description}
-                      </p>
-                    </div>
-
-                    {/* Features Section (chuẩn theo layout mẫu) */}
-                    <div className="mt-5 pt-4 border-t border-slate-200">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="text-xs sm:text-sm font-bold text-lnt-navy uppercase tracking-wider flex items-center gap-2">
-                          <Sparkles size={16} className="text-lnt-blue" />
-                          <span>Core Capabilities & Features</span>
-                        </div>
-                        <span className="text-xs text-body-muted font-medium hidden sm:inline">
-                          Hỗ trợ Cloud & On-Premise
-                        </span>
-                      </div>
-
-                      {/* 2-Column Features Checklist (To, chữ đậm vừa, checkmark xanh lá chuẩn) */}
-                      <div className="grid grid-cols-2 gap-x-5 gap-y-2.5">
-                        {activeModule.features?.slice(0, 6).map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5">
-                            <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                            <span className="text-xs sm:text-sm font-semibold text-title leading-snug">
-                              {feat}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* CTA Action Bar */}
-                      <div className="mt-4 pt-3 flex items-center justify-between">
-                        <a
-                          href={activeModule.url}
-                          className="btn-brand-primary px-5 py-2.5 text-xs sm:text-sm"
-                        >
-                          <span>Khám phá phân hệ {activeModule.fullName}</span>
-                          <ArrowUpRight size={14} />
-                        </a>
-                        <span className="text-xs text-body-muted font-medium flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                          Enterprise Ready
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <span className="font-bold text-accent-gold tabular-nums">
+                  {String(hoveredModule.number).padStart(2, '0')}
+                </span>
+                <span className="font-semibold">{hoveredModule.fullName}</span>
+                <span className="text-white/50">•</span>
+                <span className="text-white/80">Click to open details</span>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="idle-hint"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-lnt-navy/60 px-4 py-1 text-xs font-medium text-white/80 backdrop-blur-xs"
+              >
+                <span>Select any of the 22 modules to explore screens & workflows</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -613,46 +409,47 @@ export default function ApparelArchitectureSuite() {
           {apparelModules.map((item, idx) => {
             const { left, top } = getCoordinates(idx)
             const Icon = item.icon
-            const isHovered = hoveredId === item.id
-            const isOtherHovered = hoveredId !== null && !isHovered
+            const isActive = hoveredId === item.id || selectedId === item.id
+            const isDimmed = (hoveredId !== null || selectedId !== null) && !isActive
 
             return (
               <div
                 key={item.id}
                 className={`absolute pointer-events-auto transition-all duration-300 ease-out origin-bottom ${
-                  isOtherHovered ? 'opacity-25' : 'opacity-100'
+                  isDimmed ? 'opacity-30' : 'opacity-100'
                 }`}
                 style={{
                   left: `${left}px`,
                   top: `${top}px`,
                   width: '82px',
                   marginLeft: '-41px',
-                  zIndex: isHovered ? 60 : 20,
-                  transform: isHovered ? 'scale(1.24) translateY(-10px)' : 'scale(1) translateY(0)',
+                  zIndex: isActive ? 60 : 20,
+                  transform: isActive ? 'scale(1.24) translateY(-10px)' : 'scale(1) translateY(0)',
                 }}
               >
-                <a
-                  href={item.url}
+                <button
+                  type="button"
                   title={item.fullName}
-                  onMouseEnter={() => handleMouseEnterModule(item.id)}
-                  onMouseLeave={handleMouseLeaveModule}
-                  className={`group flex flex-col items-center cursor-pointer select-none transition-all duration-300 rounded-xl ${
-                    isHovered
+                  onClick={() => setSelectedId(item.id)}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  className={`group w-full flex flex-col items-center cursor-pointer select-none transition-all duration-300 rounded-xl ${
+                    isActive
                       ? 'bg-lnt-navy/95 backdrop-blur-md px-2 py-2 border border-accent-gold/60 shadow-2xl shadow-black/70'
                       : 'p-1'
                   }`}
                 >
-                  {/* Icon dạng vẽ nét, zoom to & xoay 360 khi hover */}
+                  {/* Icon dạng vẽ nét, zoom to & xoay 360 khi hover/active */}
                   <div
                     className="flex items-center justify-center transition-all duration-700"
                     style={{
-                      transform: isHovered ? 'rotateY(360deg) scale(1.15)' : 'rotateY(0deg) scale(1)',
+                      transform: isActive ? 'rotateY(360deg) scale(1.15)' : 'rotateY(0deg) scale(1)',
                     }}
                   >
                     <Icon
                       size={32}
                       className={`transition-all duration-300 ${
-                        isHovered
+                        isActive
                           ? 'text-accent-gold drop-shadow-[0_4px_10px_rgba(250,212,0,0.6)]'
                           : 'text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]'
                       }`}
@@ -665,7 +462,7 @@ export default function ApparelArchitectureSuite() {
                       <span
                         key={lIdx}
                         className={`font-sans uppercase whitespace-nowrap transition-all duration-300 ${
-                          isHovered
+                          isActive
                             ? 'text-accent-gold text-[10px] sm:text-[10.5px] font-bold leading-3.5 tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]'
                             : 'text-white text-[9px] sm:text-[9.5px] font-semibold leading-3.5 tracking-normal drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]'
                         }`}
@@ -674,12 +471,20 @@ export default function ApparelArchitectureSuite() {
                       </span>
                     ))}
                   </div>
-                </a>
+                </button>
               </div>
             )
           })}
         </div>
       </div>
+
+      {/* Reusable Detail Modal Popup for all 22 modules */}
+      <ModuleShowcaseModal
+        items={apparelModules}
+        activeId={selectedId}
+        onSelectId={setSelectedId}
+        categoryLabel="FXPRO Apparel ERP & MES Suite"
+      />
     </div>
   )
 }

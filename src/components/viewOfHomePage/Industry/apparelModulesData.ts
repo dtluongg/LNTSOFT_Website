@@ -24,6 +24,19 @@ import {
   BarChart3,
   LayoutList,
 } from 'lucide-react'
+import type {
+  ShowcaseImage,
+  ShowcaseWorkflowStep,
+} from '@/components/common/ModuleShowcaseModal'
+import sampleOrderScreen1 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight1.png'
+import sampleOrderScreen2 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight2.png'
+import sampleOrderScreen3 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight3.png'
+import sampleOrderScreen4 from '@/assets/components/industryPage/AI_INSIGHT/AI_Insight4.png'
+import sampleOrderScreen5 from '@/assets/components/industryPage/Smart_Factory/1.png'
+import sampleOrderScreen6 from '@/assets/components/industryPage/Smart_Factory/2.png'
+import sampleOrderScreen7 from '@/assets/components/industryPage/Smart_Factory/4.png'
+
+export type { ShowcaseImage, ShowcaseWorkflowStep }
 
 export interface ApparelModuleDetail {
   id: string
@@ -32,14 +45,18 @@ export interface ApparelModuleDetail {
   fullName: string
   url: string
   icon: React.ComponentType<{ size?: number; className?: string }>
-  
+
   // =========================================================================
-  // DỮ LIỆU NỘI DUNG & HÌNH ẢNH BẠN SẼ TỰ ĐIỀN THÊM VÀO:
+  // DỮ LIỆU NỘI DUNG, GALLERY (1-8 ẢNH) & WORKFLOW (3-10 BƯỚC) CÓ THỂ MỞ RỘNG:
   // =========================================================================
   title?: string
   description?: string
   image?: string
+  images?: Array<string | ShowcaseImage>
   features?: string[]
+  workflowTitle?: string
+  workflowSteps?: ShowcaseWorkflowStep[]
+  ctaLabel?: string
 }
 
 export const apparelModulesData: ApparelModuleDetail[] = [
@@ -51,12 +68,103 @@ export const apparelModulesData: ApparelModuleDetail[] = [
     url: '#order-management',
     icon: Briefcase,
     title: 'Garment Order Management System',
-    description: 'Centralized sales order processing, buyer style references, multi-color & size breakdown matrices, and critical delivery timeline commitments.',
+    description:
+      'Centralized sales order processing across block, forecast, and confirmed buyer POs with real-time execution monitoring, revenue forecasting, and document control.',
+    images: [
+      {
+        src: sampleOrderScreen1,
+        title: 'Order Analysis Reports & Dashboard',
+        caption: 'Centralized order performance & KPI overview',
+      },
+      {
+        src: sampleOrderScreen2,
+        title: 'Order Revenue Forecast Analysis',
+        caption: 'Projected vs confirmed order revenue analytics',
+      },
+      {
+        src: sampleOrderScreen3,
+        title: 'Material & Production Master Planning',
+        caption: 'Synchronized style item & capacity demand planning',
+      },
+      {
+        src: sampleOrderScreen4,
+        title: 'Order Status Monitoring & Control',
+        caption: 'End-to-end milestone and delivery tracking',
+      },
+      {
+        src: sampleOrderScreen5,
+        title: 'Order Execution Management',
+        caption: 'Live shop-floor order allocation & line throughput',
+      },
+      {
+        src: sampleOrderScreen6,
+        title: 'Order Notification & Alerts',
+        caption: 'Automated variance warnings & escalation logs',
+      },
+      {
+        src: sampleOrderScreen7,
+        title: 'Order Work Notes & Document Management',
+        caption: 'Mobile & cross-department order notes & approvals',
+      },
+    ],
     features: [
-      'Buyer PO & Style Matrix Processing',
-      'Delivery Schedule & Shipment Deadlines',
-      'Automated Order Revision Tracking',
-      'Contract & Price Variance Control',
+      'Finished Good Style Item Management',
+      'Block/Projection Order Management',
+      'Forecast Order Management',
+      'Confirmed Order Management',
+      'Material & Production Master Planning',
+      'Order Execution Management',
+      'Order Status Monitoring & Control',
+      'Order Analysis Reports & Dashboard',
+      'Order Revenue Forecast Analysis',
+      'Order Notification & Alerts',
+      'Order Work Notes & Document Management',
+    ],
+    workflowTitle: 'Order Management Workflow',
+    workflowSteps: [
+      {
+        step: 1,
+        title: 'Customer Order Entry',
+        description:
+          'Record customer purchase orders (POs), product/item details (including SKU), order quantities, and delivery information.',
+      },
+      {
+        step: 2,
+        title: 'Order Validation & Approval',
+        description:
+          'Validate order information and obtain authorization for order execution.',
+      },
+      {
+        step: 3,
+        title: 'Order Change Management',
+        description: 'Manage amendments and cancellations',
+      },
+      {
+        step: 4,
+        title: 'Order Scheduling',
+        description: 'Manage requested delivery dates and order priorities',
+      },
+      {
+        step: 5,
+        title: 'Order Release & Stock Allocation',
+        description:
+          'Coordinate production and reserve and allocate finished goods (FG) stock.',
+      },
+      {
+        step: 6,
+        title: 'Order Fulfillment Tracking',
+        description: 'Track ordered, confirmed, produced, and outstanding quantities',
+      },
+      {
+        step: 7,
+        title: 'Backorder Management',
+        description: 'Manage unfulfilled order quantities',
+      },
+      {
+        step: 8,
+        title: 'Order Status & Reporting',
+        description: 'Monitor order progress and fulfillment performance',
+      },
     ],
   },
   {

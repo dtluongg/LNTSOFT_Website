@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import ApparelArchitectureSuite from '../viewOfHomePage/Industry/ApparelArchitectureSuite'
 import ExploreKeyCapabilities from './ExploreKeyCapabilities'
-import ApparelIndustryImage from '../../assets/components/industryPage/Apparel_ERP_Industries.png'
+import smartWarehouseBanner from '../../assets/components/industryPage/Smart_Warehouse/banner.png'
 import fxproAiBanner from '../../assets/components/industryPage/AI_SUITE/banner.jpg'
 import aiInsightBanner from '../../assets/components/industryPage/AI_INSIGHT/banner1.png'
 import smartPlannerBanner from '../../assets/components/industryPage/Smart_Planner/banner.png'
@@ -18,7 +18,7 @@ import smartFactoryBanner from '../../assets/components/industryPage/Smart_Facto
 import worknoteBanner from '../../assets/components/industryPage/Worknote/banner.png'
 
 export default function ApparelSection() {
-  // 6 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
+  // 7 Điểm chạm công nghệ cốt lõi - Tối giản chữ, tôn vinh hình ảnh banner thực tế của từng trang con
   const highlights = [
     {
       id: 'ai-suite',
@@ -67,6 +67,15 @@ export default function ApparelSection() {
       slug: '/industry/ai-insight',
       // image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
       image: aiInsightBanner,
+      available: true,
+    },
+    {
+      id: 'smart-warehouse',
+      name: 'SMART WAREHOUSE',
+      subtitle: 'Mobile Inventory & Warehouse Control',
+      slug: '/industry/smart-warehouse',
+      // TODO: Thay bằng ảnh banner riêng của Smart Warehouse
+      image: smartWarehouseBanner,
       available: true,
     },
   ]
@@ -124,7 +133,7 @@ export default function ApparelSection() {
           {/* 1. KHUNG ẢNH TOÀN CẢNH NỀN RỘNG (WIDE HORIZON IMAGE) */}
           <div className="relative w-full h-[460px] sm:h-[500px] lg:h-[540px] overflow-hidden">
             <img
-              src={ApparelIndustryImage}
+              src={smartWarehouseBanner}
               alt="FXPRO Apparel ERP & MES Smart Factory Operation"
               className="w-full h-full object-cover object-center lg:object-right transition-transform duration-1000 ease-out group-hover:scale-105"
             />
@@ -218,9 +227,9 @@ export default function ApparelSection() {
         <ApparelArchitectureSuite />
 
         {/* =========================================================================
-            6 CỔNG GIẢI PHÁP ĐỒNG BỘ HERO (MINI-HERO SOLUTION PORTALS)
+            7 CỔNG GIẢI PHÁP ĐỒNG BỘ HERO (MINI-HERO SOLUTION PORTALS)
         ========================================================================= */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-2 sm:mt-4 relative z-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 mt-2 sm:mt-4 relative z-10">
           
           <div className="flex items-center justify-between gap-3 mb-3.5 px-1">
             <h4 className="heading-card text-white">
@@ -232,12 +241,12 @@ export default function ApparelSection() {
           </div>
 
           {/* Grid Thẻ Mini-Hero Banner */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 xl:gap-3.5">
             {highlights.map((item) => (
               <Link
                 key={item.id}
                 to={item.slug}
-                className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/20 hover:border-white shadow-lg hover:shadow-2xl hover:-translate-y-1.5 cursor-pointer transition-all duration-500 flex flex-col justify-between p-3 sm:p-3.5 select-none h-[170px] sm:h-[185px] lg:h-[195px] group"
+                className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/20 hover:border-white shadow-lg hover:shadow-2xl hover:-translate-y-1.5 cursor-pointer transition-all duration-500 flex flex-col justify-between p-3 select-none h-[180px] sm:h-[195px] lg:h-[215px] group"
               >
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <img
@@ -255,7 +264,7 @@ export default function ApparelSection() {
                 </div>
 
                 <div className="relative z-10">
-                  <h4 className="text-sm font-bold text-white uppercase group-hover:text-sky-200 transition-colors">
+                  <h4 className="text-xs xl:text-[13px] 2xl:text-sm font-bold text-white uppercase whitespace-nowrap group-hover:text-sky-200 transition-colors">
                     {item.name}
                   </h4>
                 </div>
